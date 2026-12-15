@@ -13,7 +13,13 @@ export default function UnitConvertorContextProvider({ children }: UnitConverter
   const inputRef = useRef<'toInput' | 'fromInput' | null>('fromInput');
 
   const currentDimension = unitData.find((item) => item.dimension === dimensionCategory);
-  const allSubUnits = useMemo(() => currentDimension && 'units' in currentDimension ? Object.keys(currentDimension.units) : currentDimension?.fromUnits ?? [], [currentDimension]);
+  const allSubUnits = useMemo(
+    () =>
+      currentDimension && 'units' in currentDimension
+        ? Object.keys(currentDimension.units ?? {})
+        : currentDimension?.fromUnits ?? [],
+    [currentDimension]
+  );
   const allDimension = useMemo(() => unitData.map((item) => item.dimension), []);
 
   const resetValues = useCallback(() => setDefaultValues({}), []);

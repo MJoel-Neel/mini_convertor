@@ -49,9 +49,12 @@ export function convert(value: number, category: DimensionCategory, fromUnit: st
   if (category === 'fuel') return convertFuel(value, fromUnit, toUnit);
   const data = unitData.find((item) => item.dimension === category);
   if (!data || !('units' in data)) return null;
-  const fromFactor = data.units[fromUnit];
-  const toFactor = data.units[toUnit];
+  const fromFactor = data.units?.[fromUnit];
+  const toFactor = data.units?.[toUnit];
   if (!Number.isFinite(fromFactor) || !Number.isFinite(toFactor) || toFactor === 0) return null;
+  if (fromFactor === undefined || toFactor === undefined || toFactor === 0) {
+    return null;
+  }
   const result = value * fromFactor / toFactor;
   return Number.isFinite(result) ? result : null;
 }
@@ -84,5 +87,5 @@ export function getConversionFormula(category: DimensionCategory, from: string, 
   if (category === 'fuel') return 'L/100 km ↔ km/L : 100 ÷ valeur ; mpg-US : 235,214583 ÷ L/100 km ; mpg-UK : 282,480936 ÷ L/100 km.';
   const data = unitData.find((item) => item.dimension === category);
   if (!data || !('units' in data)) return 'Formule indisponible.';
-  return `Valeur × ${data.units[from]} ÷ ${data.units[to]}`;
+  return `Valeur × ${data.units?.[from] ?? 'N/A'} ÷ ${data.units?.[to] ?? 'N/A'}`;
 }

@@ -38,19 +38,21 @@ export default function UnitConvertorUserInput() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requestedCategory = params.get('category') as DimensionCategory | null;
-    const supportedCategories: DimensionCategory[] = ['length','area','angle','fuel','data-transfer','frequency','mass','pressure','data-size','time','temperature','speed','volume','energy'];
+    const supportedCategories: DimensionCategory[] = ['length', 'area', 'angle', 'fuel', 'data-transfer', 'frequency', 'mass', 'pressure', 'data-size', 'time', 'temperature', 'speed', 'volume', 'energy'];
     const category = requestedCategory && supportedCategories.includes(requestedCategory) ? requestedCategory : 'length';
     const from = params.get('from'); const to = params.get('to'); const value = params.get('value');
     if (requestedCategory && supportedCategories.includes(requestedCategory)) setDimensionCategory(category);
     const categoryData = unitData.find((item) => item.dimension === category);
-    const allowedUnits = categoryData && 'units' in categoryData ? Object.keys(categoryData.units) : categoryData?.fromUnits ?? [];
-    if (from && to && allowedUnits.includes(from) && allowedUnits.includes(to)) setDefaultUnit({ fromUnit: from, toUnit: to });
+    const allowedUnits =
+      categoryData && 'units' in categoryData
+        ? Object.keys(categoryData.units ?? {})
+        : categoryData?.fromUnits ?? []; if (from && to && allowedUnits.includes(from) && allowedUnits.includes(to)) setDefaultUnit({ fromUnit: from, toUnit: to });
     if (value !== null && parseFormattedNumber(value) !== null) {
       const parsed = parseFormattedNumber(value)!;
       inputRef.current = 'fromInput'; setValues({ fromValue: parsed }); setFromText(value);
     }
-  // Initial URL hydration only.
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+    // Initial URL hydration only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -174,7 +176,7 @@ export default function UnitConvertorUserInput() {
     <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
       <label className="flex items-center gap-2 text-muted-foreground">Précision
         <select value={precision} onChange={(event) => setPrecision(Number(event.target.value))} className="rounded-md border border-input bg-background px-2 py-1 text-foreground" aria-label="Nombre maximal de décimales">
-          {[2,4,6,8,10,12,15,20].map((digits) => <option key={digits} value={digits}>{digits} décimales</option>)}
+          {[2, 4, 6, 8, 10, 12, 15, 20].map((digits) => <option key={digits} value={digits}>{digits} décimales</option>)}
         </select>
       </label>
       <Button type="button" variant="ghost" size="sm" onClick={() => setShowFormula((value) => !value)}><Calculator className="mr-1 size-4" />Formule</Button>

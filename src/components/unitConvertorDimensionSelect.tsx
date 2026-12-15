@@ -27,6 +27,8 @@ import {
 import type { DimensionCategory } from '@/type';
 import type { JSX } from "react/jsx-runtime";
 
+const DIMENSION_LABELS: Record<DimensionCategory, string> = { length: 'Longueur', area: 'Surface', angle: 'Angle', fuel: 'Consommation', 'data-transfer': 'Débit de données', frequency: 'Fréquence', mass: 'Masse', pressure: 'Pression', 'data-size': 'Taille des données', time: 'Temps', temperature: 'Température', speed: 'Vitesse', volume: 'Volume', energy: 'Énergie' };
+
 const COLORS = [
     '#EF4444', // Red
     '#F97316', // Orange
@@ -84,18 +86,19 @@ export default function UnitConvertorDimensionSelect() {
 
 
     return (<Select value={dimensionCategory} onValueChange={setDimensionCategory}>
-        <SelectTrigger className="sm:w-full w-100 capitalize font-medium py-5">
-            <SelectValue placeholder="Select a dimension" />
+        <SelectTrigger className="w-full py-5 font-medium">
+            <SelectValue placeholder="Choisir une catégorie" />
         </SelectTrigger>
         <SelectContent>
             <SelectGroup className="capitalize pl-5">
-                <SelectLabel>Dimension</SelectLabel>
+                <SelectLabel>Catégories de conversion</SelectLabel>
 
-                {allDimension?.map((dim, i) => {
+                {allDimension?.map((dim) => {
+                    const category = dim as DimensionCategory;
                     return (
-                        <SelectItem key={i} value={dim}>
-                            {DIMENSION_ICONS[dim as  DimensionCategory]}
-                            <span className="capitalize">{dim}</span>
+                        <SelectItem key={dim} value={dim}>
+                            {DIMENSION_ICONS[category]}
+                            <span>{DIMENSION_LABELS[category]}</span>
                         </SelectItem>
                     )
                 })

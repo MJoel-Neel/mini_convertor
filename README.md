@@ -1,31 +1,70 @@
-# mini-convertor
+# Mini Convertor
 
-A fast, minimal unit converter built with React, TypeScript, and Vite.
+Mini Convertor est une application web gratuite qui permet de convertir rapidement des valeurs entre unités de mesure. Elle fonctionne entièrement dans le navigateur et ne nécessite ni compte ni serveur applicatif.
 
-Convert values between units across multiple categories — length, temperature, fuel, and more — with instant two-way input: type in either field and the other updates automatically.
+## Fonctionnalités
 
-## Why this project
+- 14 catégories : longueur, surface, angle, consommation, débit et taille de données, fréquence, masse, pression, temps, température, vitesse, volume et énergie.
+- Conversion instantanée dans les deux sens et permutation des unités.
+- Recherche des unités, précision d'affichage réglable et copie des valeurs.
+- Historique récent et favoris conservés localement dans le navigateur.
+- Partage d'une conversion par URL et affichage de la méthode de calcul.
+- Thème clair/sombre et raccourci `Ctrl + Entrée`.
 
-Most unit converters are cluttered with ads and unnecessary UI. `mini-convertor` focuses on one thing: converting values quickly and accurately, with a clean interface and no distractions.
+## Technologies
 
-## Features
-
-- Instant two-way conversion (type in "from" or "to")
-- Multiple dimension categories
-- Real-time recalculation when switching units or categories
-- Lightweight error handling with toast notifications
-- Simple routing with a single-page interface
-
-## Tech stack
-
-- React + TypeScript
-- Vite
+- React 19 et TypeScript
+- Vite 8
+- Tailwind CSS 4
 - React Router
-- Sonner (toasts)
-- ESLint
+- Radix UI et Sonner
+- Lucide React
 
-## Getting started
+## Prérequis
+
+- Node.js 22.12 ou supérieur
+- npm 10 ou supérieur
+
+## Installation
 
 ```bash
+# 1. Extraire l'archive et ouvrir le dossier du projet
+cd mini_convertor-main
+
+# 2. Installer les dépendances
 npm install
+
+# 3. Lancer le serveur de développement
 npm run dev
+```
+
+Vite affiche l'adresse locale à ouvrir dans le navigateur (généralement `http://localhost:5173`).
+
+## Commandes disponibles
+
+| Commande | Utilité |
+|---|---|
+| `npm run dev` | Démarre le serveur de développement. |
+| `npm run build` | Vérifie les types TypeScript et génère la version de production dans `dist/`. |
+| `npm run preview` | Sert localement la version compilée. |
+| `npm run lint` | Exécute ESLint. |
+| `npm test` | Exécute les tests unitaires du moteur de conversion avec le testeur natif de Node.js. |
+
+## Configuration
+
+Aucune variable d'environnement ni aucun service externe n'est nécessaire. L'historique, les favoris, le thème et la précision sont enregistrés dans le stockage local du navigateur. Les données restent sur l'appareil utilisé.
+
+## Compilation et déploiement
+
+```bash
+npm run build
+npm run preview
+```
+
+Publiez le contenu du dossier `dist/` sur un hébergement statique compatible avec les applications monopages (SPA). Configurez le serveur pour renvoyer `index.html` sur les routes inconnues afin que la page 404 de l'application et le routage client fonctionnent correctement.
+
+Le domaine public n'étant pas défini dans ce dépôt, aucune URL canonique ni entrée de sitemap n'est préconfigurée. Ajoutez-les lorsque le domaine de production sera connu.
+
+## Documentation complémentaire
+
+Consultez le dossier [`docs/`](docs/) pour le guide d'utilisation, la description, l'architecture et la configuration.

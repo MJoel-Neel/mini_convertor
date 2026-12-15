@@ -1,23 +1,9 @@
-import { unitConvertorContext } from "@/context/unitConvertorContext"
-import { useContext } from "react"
+import { unitConvertorContext } from '@/context/unitConvertorContext';
+import { useContext } from 'react';
+import type { UnitConvertorContext } from '@/type';
 
-export default function useUnitConvertor() {
-    const unitConvertor = useContext(unitConvertorContext)
-
-    return {
-        setDimensionCategory: unitConvertor?.setDimensionCategory,
-        subUnit: unitConvertor?.subUnit,
-        dimensionCategory: unitConvertor?.dimensionCategory,
-        allDimension: unitConvertor?.allDimension,
-        allSubUnits: unitConvertor?.allSubUnits,
-        setDefaultUnit: unitConvertor?.setDefaultUnit,
-        setValues: unitConvertor?.setValues,
-        defaultValues: unitConvertor?.defaultValues,
-        convertion: unitConvertor?.convertion,
-        inputRef: unitConvertor?.inputRef,
-        /*
-        setUnitConvertorError: unitConvertor?.setUnitConvertorError,
-        unitConvertorError: unitConvertor?.unitConvertorError,
-        */
-    }
+export default function useUnitConvertor(): UnitConvertorContext {
+  const context = useContext(unitConvertorContext);
+  if (!context) throw new Error('useUnitConvertor doit être utilisé dans UnitConvertorContextProvider.');
+  return context;
 }

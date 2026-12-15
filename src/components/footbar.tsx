@@ -1,13 +1,7 @@
-export default function Footbar () {
-    return <div
-    className="absolute bottom-0 w-full shadow-[10px_5px_10px] mt-5
-    py-3 px-7">
-        <div className="flex gap-2 tracking-wide flex-wrap 
-        text-muted-foreground text-xs md:text-sm
-        justify-center items-center">
-            <p> &copy; 2026 </p>
-            <p> MiniUnitConvertor  </p>
-            <p> all right reserved </p>
-        </div>
+export default function Footbar() {
+  return <div className="mt-auto w-full border-t py-5">
+    <div className="flex flex-wrap items-center justify-center gap-2 px-4 text-center text-xs text-muted-foreground sm:text-sm">
+      <span>© {new Date().getFullYear()}</span><span>Mini Convertor</span><span>· Outil gratuit de conversion d’unités</span>
     </div>
+  </div>;
 }

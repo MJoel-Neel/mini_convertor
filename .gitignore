@@ -1,40 +1,40 @@
-# Logs
-logs
+# Dépendances
+node_modules/
+
+# Sorties de compilation et caches
+/dist/
+/dist-ssr/
+/.vite/
+/node_modules/.tmp/
+coverage/
+*.tsbuildinfo
+
+# Journaux
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
-yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-# Dependencies & build output
-node_modules
-dist
-dist-ssr
-*.local
-
-# Env
+# Variables d'environnement et secrets
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
+!.env.*.example
 
-# TypeScript
-*.tsbuildinfo
-
-# Vite cache
-.vite/
-
-# Test output
-coverage
-
-# Editor directories and files
+# Outils et éditeurs
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
+*.swp
+*.swo
+
+# Systèmes d'exploitation
 .DS_Store
 Thumbs.db
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+Desktop.ini
+
+# Hébergement local
+.vercel/
+.netlify/
